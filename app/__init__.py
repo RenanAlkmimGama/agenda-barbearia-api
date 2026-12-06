@@ -1,4 +1,5 @@
 import os
+import secrets
 
 from flask import Flask, jsonify
 
@@ -7,7 +8,9 @@ def create_app(config=None):
     app = Flask(__name__, instance_relative_config=True)
 
     app.config.from_mapping(
-        SECRET_KEY=os.environ.get("SECRET_KEY", "dev"),
+        # sem SECRET_KEY no .env gera uma chave aleatoria
+        # (funciona, mas todo mundo tem que logar de novo quando o servidor reinicia)
+        SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
         DATABASE=os.path.join(app.instance_path, "agenda.sqlite"),
         # horario de funcionamento da barbearia
         HORA_ABERTURA="09:00",
@@ -24,11 +27,23 @@ def create_app(config=None):
     # deixa os acentos legiveis no JSON
     app.json.ensure_ascii = False
 
-    from . import db
+    from . import auth, db
+    from .erros import erro
+
     db.init_app(app)
+    app.register_blueprint(auth.bp)
+    app.cli.add_command(auth.criar_admin_command)
 
     @app.get("/api/status")
     def status():
         return jsonify({"status": "ok"})
+
+    @app.errorhandler(404)
+    def nao_encontrado(e):
+        return erro("Não encontrado.", 404)
+
+    @app.errorhandler(405)
+    def metodo_nao_permitido(e):
+        return erro("Método não permitido.", 405)
 
     return app
