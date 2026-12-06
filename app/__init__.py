@@ -24,15 +24,17 @@ def create_app(config=None):
 
     os.makedirs(app.instance_path, exist_ok=True)
 
-    # deixa os acentos legiveis no JSON
+    # deixa os acentos legiveis e mantem a ordem dos campos no JSON
     app.json.ensure_ascii = False
+    app.json.sort_keys = False
 
-    from . import auth, db, servicos
+    from . import agendamentos, auth, db, servicos
     from .erros import erro
 
     db.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(servicos.bp)
+    app.register_blueprint(agendamentos.bp)
     app.cli.add_command(auth.criar_admin_command)
 
     @app.get("/api/status")
