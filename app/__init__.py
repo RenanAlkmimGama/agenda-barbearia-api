@@ -1,0 +1,34 @@
+import os
+
+from flask import Flask, jsonify
+
+
+def create_app(config=None):
+    app = Flask(__name__, instance_relative_config=True)
+
+    app.config.from_mapping(
+        SECRET_KEY=os.environ.get("SECRET_KEY", "dev"),
+        DATABASE=os.path.join(app.instance_path, "agenda.sqlite"),
+        # horario de funcionamento da barbearia
+        HORA_ABERTURA="09:00",
+        HORA_FECHAMENTO="19:00",
+        INTERVALO_MINUTOS=30,
+        DIAS_ABERTOS=[0, 1, 2, 3, 4, 5],  # segunda a sabado (0 = segunda)
+    )
+
+    if config:
+        app.config.update(config)
+
+    os.makedirs(app.instance_path, exist_ok=True)
+
+    # deixa os acentos legiveis no JSON
+    app.json.ensure_ascii = False
+
+    from . import db
+    db.init_app(app)
+
+    @app.get("/api/status")
+    def status():
+        return jsonify({"status": "ok"})
+
+    return app
