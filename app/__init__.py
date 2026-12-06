@@ -37,6 +37,14 @@ def create_app(config=None):
     app.register_blueprint(agendamentos.bp)
     app.cli.add_command(auth.criar_admin_command)
 
+    @app.get("/")
+    def pagina_agendamento():
+        return app.send_static_file("index.html")
+
+    @app.get("/admin")
+    def pagina_admin():
+        return app.send_static_file("admin.html")
+
     @app.get("/api/status")
     def status():
         return jsonify({"status": "ok"})

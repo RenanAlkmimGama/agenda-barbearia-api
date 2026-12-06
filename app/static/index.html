@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar horário</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Barbearia</h1>
+    <p>Agende seu horário em menos de um minuto</p>
+  </header>
+
+  <main>
+    <form id="form-agendamento" class="cartao">
+      <label for="servico">Serviço</label>
+      <select id="servico" required>
+        <option value="">Escolha um serviço</option>
+      </select>
+
+      <label for="data">Dia</label>
+      <input type="date" id="data" required>
+
+      <label>Horário</label>
+      <div id="horarios" class="horarios">
+        <p class="dica">Escolha o serviço e o dia para ver os horários livres.</p>
+      </div>
+
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" maxlength="80" required>
+
+      <label for="telefone">WhatsApp</label>
+      <input type="tel" id="telefone" placeholder="(61) 99999-8888" required>
+
+      <button type="submit" class="botao-principal">Confirmar agendamento</button>
+      <p id="mensagem" class="mensagem" role="status"></p>
+    </form>
+
+    <p class="rodape"><a href="/admin">Área do barbeiro</a></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

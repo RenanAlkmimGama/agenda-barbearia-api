@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do barbeiro</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Área do barbeiro</h1>
+    <p>Agenda do dia</p>
+  </header>
+
+  <main>
+    <form id="form-login" class="cartao">
+      <label for="usuario">Usuário</label>
+      <input type="text" id="usuario" autocomplete="username" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required>
+
+      <button type="submit" class="botao-principal">Entrar</button>
+      <p id="erro-login" class="mensagem erro"></p>
+    </form>
+
+    <section id="painel" class="cartao" hidden>
+      <div class="barra">
+        <input type="date" id="dia">
+        <button type="button" id="sair" class="botao-secundario">Sair</button>
+      </div>
+
+      <p id="resumo" class="resumo"></p>
+
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Horário</th>
+              <th>Cliente</th>
+              <th>Serviço</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="rodape"><a href="/">Voltar para o agendamento</a></p>
+  </main>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
