@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import click
 import jwt
 from flask import Blueprint, current_app, g, jsonify, request
+from flask.cli import with_appcontext
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import get_db
@@ -68,6 +69,7 @@ def login():
 @click.command("criar-admin")
 @click.argument("usuario")
 @click.option("--senha", prompt=True, hide_input=True, confirmation_prompt=True)
+@with_appcontext
 def criar_admin_command(usuario, senha):
     """Cria o usuario do barbeiro pra entrar na area admin."""
     if len(senha) < 6:
