@@ -27,11 +27,12 @@ def create_app(config=None):
     # deixa os acentos legiveis no JSON
     app.json.ensure_ascii = False
 
-    from . import auth, db
+    from . import auth, db, servicos
     from .erros import erro
 
     db.init_app(app)
     app.register_blueprint(auth.bp)
+    app.register_blueprint(servicos.bp)
     app.cli.add_command(auth.criar_admin_command)
 
     @app.get("/api/status")
