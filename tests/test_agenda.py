@@ -55,6 +55,17 @@ def test_horarios_que_ja_passaram_nao_aparecem():
     assert livres[0] == h("12:30")
 
 
+def test_agora_usa_horario_de_brasilia():
+    from zoneinfo import ZoneInfo
+
+    from app.agenda import agora
+
+    momento = agora()
+    em_brasilia = datetime.now(ZoneInfo("America/Sao_Paulo")).replace(tzinfo=None)
+    assert momento.tzinfo is None
+    assert abs((em_brasilia - momento).total_seconds()) < 120
+
+
 def test_conflito():
     ocupado = [(h("10:00"), h("10:30"))]
     assert tem_conflito(h("10:15"), h("10:45"), ocupado)

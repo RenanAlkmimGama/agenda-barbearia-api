@@ -22,6 +22,10 @@ def create_app(config=None):
     if config:
         app.config.update(config)
 
+    if not os.environ.get("SECRET_KEY") and not (config or {}).get("SECRET_KEY") and not app.debug:
+        # em producao isso derruba o login a cada reinicio e quebra com mais de um processo
+        app.logger.warning("SECRET_KEY nao definida: usando uma chave aleatoria. Defina no .env antes do deploy.")
+
     os.makedirs(app.instance_path, exist_ok=True)
 
     # deixa os acentos legiveis e mantem a ordem dos campos no JSON
