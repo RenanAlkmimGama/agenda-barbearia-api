@@ -1,5 +1,7 @@
 # Agenda Barbearia API
 
+[![testes](https://github.com/RenanAlkmimGama/agenda-barbearia-api/actions/workflows/testes.yml/badge.svg)](https://github.com/RenanAlkmimGama/agenda-barbearia-api/actions/workflows/testes.yml)
+
 API de agendamento para barbearia, feita em Python com Flask e SQLite.
 
 Comecei esse projeto porque estou montando um bot de WhatsApp para barbearias (com n8n e Z-API) e precisava de um backend para guardar os serviços e os horários. A ideia é que o bot e a página de agendamento usem a mesma API, então o barbeiro vê tudo numa agenda só.

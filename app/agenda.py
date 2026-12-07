@@ -3,13 +3,18 @@
 Fica separado das rotas pra dar pra testar sem precisar de banco nem de requisicao.
 """
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 FORMATO = "%Y-%m-%d %H:%M"
 
+# a barbearia funciona no horario de Brasilia, mesmo se o servidor estiver em UTC
+FUSO = ZoneInfo("America/Sao_Paulo")
+
 
 def agora():
-    # fica numa funcao pra os testes conseguirem "congelar" o relogio
-    return datetime.now().replace(second=0, microsecond=0)
+    # fica numa funcao pra os testes conseguirem "congelar" o relogio.
+    # tira o fuso no final porque o resto do codigo trabalha com datetime sem fuso
+    return datetime.now(FUSO).replace(tzinfo=None, second=0, microsecond=0)
 
 
 def para_hora(texto):
